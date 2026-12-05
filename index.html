@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111a33" />
+    <title>Refract Magnetic Railways</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Refract Magnetic Railways home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>REFRACT <span class="brand-light">RAILWAYS</span></span>
+        </a>
+        <div class="topbar-note"><span class="online-dot"></span> MAGNETIC PUZZLE SYSTEM</div>
+      </header>
+
+      <section class="game-layout" aria-labelledby="game-title">
+        <div class="game-main">
+          <div class="intro">
+            <div class="eyebrow"><span class="eyebrow-line"></span> ROUTE 01 · THE PRISM PASS</div>
+            <h1 id="game-title">Refract <span>Magnetic</span><br class="mobile-break" /> Railways</h1>
+            <p class="intro-copy">Bend the magnetic rails. Get the cargo home.</p>
+          </div>
+
+          <section class="board-frame" aria-label="Railway puzzle">
+            <div class="board-topline">
+              <div class="board-label"><span class="pulse-dot"></span> RAIL NETWORK <span class="board-sub">/ SECTOR 07</span></div>
+              <div class="board-size">7 <span>×</span> 7</div>
+            </div>
+            <div id="game-board" class="game-board" role="grid" aria-label="7 by 7 magnetic railway grid"></div>
+            <div class="board-footer">
+              <span><span class="legend-swatch"></span> ACTIVE MAGNETIC RAIL</span>
+              <span id="rail-count">09 RAIL SECTIONS</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="control-panel" aria-label="Game controls and instructions">
+          <div class="mission-card">
+            <div class="card-eyebrow">CURRENT MISSION <span>01</span></div>
+            <div class="mission-heading"><span class="mission-icon">✧</span><h2>Deliver the prism</h2></div>
+            <p>Guide the cargo from <strong>Polar Station</strong> to <strong>Nova Station</strong>. Every rail connection must line up.</p>
+            <div class="station-route">
+              <div class="route-stop"><span class="stop-icon start-icon">S</span><span><small>DEPARTURE</small><b>Polar Station</b></span></div>
+              <span class="route-dots" aria-hidden="true">·······</span>
+              <div class="route-stop"><span class="stop-icon end-icon">N</span><span><small>DESTINATION</small><b>Nova Station</b></span></div>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="section-title"><span class="number-badge">01</span> BUILD YOUR TRACK</div>
+            <p>Tap any rail tile to rotate it. Tap an empty tile to lay a rail.</p>
+            <div class="rail-legend" aria-label="Rail tile rotation order">
+              <span class="legend-tile"><i class="mini-rail rail-horizontal"></i></span>
+              <span class="legend-arrow">→</span>
+              <span class="legend-tile"><i class="mini-rail rail-vertical"></i></span>
+              <span class="legend-arrow">→</span>
+              <span class="legend-tile"><i class="mini-rail rail-corner"></i></span>
+              <span class="legend-more">…</span>
+            </div>
+            <div class="hint-line"><span class="hint-star">✦</span> Start with the two glowing gaps.</div>
+          </div>
+
+          <div class="status-card" aria-live="polite">
+            <div class="status-icon" id="status-icon">◎</div>
+            <div>
+              <div class="status-label">NETWORK STATUS</div>
+              <div class="status-message" id="status-message">Two gaps remain in the route.</div>
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <button type="button" class="dispatch-button" id="dispatch-button">
+              <span class="dispatch-symbol" aria-hidden="true">▶</span>
+              <span>DISPATCH CARGO</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="reset-button" id="reset-button">RESET TRACKS <span aria-hidden="true">↺</span></button>
+          </div>
+
+          <div class="cargo-note">
+            <span class="cargo-art" aria-hidden="true">▰</span>
+            <span><b>Magnetic cargo pod</b><small>Prism core · fragile</small></span>
+            <span class="cargo-spark" aria-hidden="true">✦</span>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>REFRACT RAILWAYS <span class="footer-divider">/</span> FIELD NOTES 001</span>
+        <span>ALIGN THE POLARITY. TRUST THE PULL.</span>
+      </footer>
+    </main>
+  </body>
+</html>
