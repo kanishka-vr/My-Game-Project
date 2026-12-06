@@ -1,16 +1,18 @@
 const boardElement = document.querySelector("#game-board");
 const railCountElement = document.querySelector("#rail-count");
+const selectionHintElement = document.querySelector("#selection-hint");
 const statusCard = document.querySelector(".status-card");
 const statusIcon = document.querySelector("#status-icon");
 const statusMessage = document.querySelector("#status-message");
 const dispatchButton = document.querySelector("#dispatch-button");
 const resetButton = document.querySelector("#reset-button");
 const mainMenu = document.querySelector("#main-menu");
+const instructionsScreen = document.querySelector("#instructions-screen");
 const gameShell = document.querySelector("#game-shell");
-const instructionsDialog = document.querySelector("#instructions-dialog");
 const soundButtons = [
   document.querySelector("#menu-sound-button"),
   document.querySelector("#game-sound-button"),
+  document.querySelector("#guide-sound-button"),
 ].filter(Boolean);
 
 const SIZE = 7;
@@ -23,7 +25,19 @@ const DIRECTIONS = {
   W: { row: 0, col: -1 },
 };
 const OPPOSITE = { N: "S", E: "W", S: "N", W: "E" };
-const TILE_TYPES = ["horizontal", "vertical", "curveNE", "curveES", "curveSW", "curveWN"];
+const TILE_TYPES = [
+  "horizontal",
+  "vertical",
+  "curveNE",
+  "curveES",
+  "curveSW",
+  "curveWN",
+  "junctionNEW",
+  "junctionNES",
+  "junctionESW",
+  "junctionSWN",
+  "cross",
+];
 const TILE_CONNECTIONS = {
   horizontal: ["W", "E"],
   vertical: ["N", "S"],
@@ -31,6 +45,24 @@ const TILE_CONNECTIONS = {
   curveES: ["E", "S"],
   curveSW: ["S", "W"],
   curveWN: ["W", "N"],
+  junctionNEW: ["N", "E", "W"],
+  junctionNES: ["N", "E", "S"],
+  junctionESW: ["E", "S", "W"],
+  junctionSWN: ["S", "W", "N"],
+  cross: ["N", "E", "S", "W"],
+};
+const TILE_LABELS = {
+  horizontal: "horizontal straight",
+  vertical: "vertical straight",
+  curveNE: "curved north-east",
+  curveES: "curved east-south",
+  curveSW: "curved south-west",
+  curveWN: "curved west-north",
+  junctionNEW: "north-east-west junction",
+  junctionNES: "north-east-south junction",
+  junctionESW: "east-south-west junction",
+  junctionSWN: "south-west-north junction",
+  cross: "four-way junction",
 };
 
 const ROUTE_GAPS = new Map([
@@ -46,10 +78,12 @@ const INITIAL_TRACKS = new Map([
   [indexOf(2, 4), "vertical"],
   [indexOf(3, 4), "curveNE"],
   [indexOf(3, 5), "horizontal"],
+  [indexOf(5, 3), "junctionNEW"],
 ]);
 
 let tracks = new Map(INITIAL_TRACKS);
 let cargoIndex = indexOf(START.row, START.col);
+let selectedIndex = null;
 let isDispatching = false;
 let soundEnabled = false;
 let soundContext;
@@ -94,6 +128,7 @@ function toggleSound() {
 
 function startGame() {
   mainMenu.hidden = true;
+  instructionsScreen.hidden = true;
   gameShell.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
   document.querySelector("#game-title").focus({ preventScroll: true });
@@ -101,9 +136,18 @@ function startGame() {
 
 function showMainMenu() {
   gameShell.hidden = true;
+  instructionsScreen.hidden = true;
   mainMenu.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
   document.querySelector("#play-button").focus({ preventScroll: true });
+}
+
+function showInstructions() {
+  mainMenu.hidden = true;
+  gameShell.hidden = true;
+  instructionsScreen.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.querySelector("#guide-title").focus({ preventScroll: true });
 }
 
 function indexOf(row, col) {
@@ -150,6 +194,8 @@ function renderBoard() {
       cell.className = "cell";
       cell.setAttribute("role", "gridcell");
       cell.dataset.index = String(index);
+      cell.setAttribute("aria-selected", String(index === selectedIndex));
+      cell.classList.toggle("selected", index === selectedIndex);
 
       if (isStart || isDestination) {
         cell.classList.add("station-cell");
@@ -160,8 +206,11 @@ function renderBoard() {
         );
         cell.disabled = true;
       } else {
-        const tileName = type ? type.replace("curve", "curved ") : "empty";
-        cell.setAttribute("aria-label", `Row ${row + 1}, column ${col + 1}: ${tileName} rail. Click to rotate.`);
+        const tileName = type ? TILE_LABELS[type] : "empty";
+        cell.setAttribute(
+          "aria-label",
+          `Row ${row + 1}, column ${col + 1}: ${tileName} rail. Click or tap to ${type ? "rotate" : "place"} it.`,
+        );
         cell.classList.toggle("empty", !type);
         cell.classList.toggle("route-gap", ROUTE_GAPS.has(index) && !type);
         cell.disabled = isDispatching;
@@ -188,11 +237,15 @@ function renderBoard() {
 
   boardElement.replaceChildren(cells);
   railCountElement.textContent = `${String(tracks.size).padStart(2, "0")} RAIL SECTIONS`;
+  selectionHintElement.lastChild.textContent = selectedIndex === null
+    ? " TAP A TILE TO SELECT"
+    : " TILE SELECTED · TAP AGAIN TO ROTATE";
 }
 
 function rotateTile(index) {
   if (isDispatching) return;
 
+  selectedIndex = index;
   if (cargoIndex === indexOf(DESTINATION.row, DESTINATION.col)) {
     cargoIndex = indexOf(START.row, START.col);
   }
@@ -225,52 +278,76 @@ function clearStatus() {
 function findRoute() {
   const startIndex = indexOf(START.row, START.col);
   const destinationIndex = indexOf(DESTINATION.row, DESTINATION.col);
-  const path = [startIndex];
-  const visited = new Set([startIndex]);
-  let current = START;
-  let direction = "E";
+  const queue = [{
+    row: START.row,
+    col: START.col,
+    direction: "E",
+    path: [startIndex],
+  }];
+  const explored = new Set();
+  let deadEnd = null;
 
-  for (let step = 0; step < SIZE * SIZE; step += 1) {
-    const offset = DIRECTIONS[direction];
-    const row = current.row + offset.row;
-    const col = current.col + offset.col;
+  for (let cursor = 0; cursor < queue.length; cursor += 1) {
+    const state = queue[cursor];
+    const offset = DIRECTIONS[state.direction];
+    const row = state.row + offset.row;
+    const col = state.col + offset.col;
 
     if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
-      return { path, errorIndex: indexOf(current.row, current.col), message: "The track ends before reaching Nova Station." };
+      deadEnd ||= {
+        path: state.path,
+        errorIndex: indexOf(state.row, state.col),
+        message: "The track ends before reaching Nova Station.",
+      };
+      continue;
     }
 
     const nextIndex = indexOf(row, col);
     if (nextIndex === destinationIndex) {
-      if (OPPOSITE[direction] !== "W") {
-        return { path, errorIndex: nextIndex, message: "Nova Station can only receive the cargo from the west." };
+      if (state.direction === "E") {
+        return { path: [...state.path, nextIndex], errorIndex: null, message: "" };
       }
-      path.push(nextIndex);
-      return { path, errorIndex: null, message: "" };
+
+      deadEnd ||= {
+        path: state.path,
+        errorIndex: nextIndex,
+        message: "Nova Station can only receive the cargo from the west.",
+      };
+      continue;
     }
 
-    if (visited.has(nextIndex)) {
-      return { path, errorIndex: nextIndex, message: "The route loops back on itself." };
-    }
-
-    const type = tracks.get(nextIndex);
-    const connections = TILE_CONNECTIONS[type];
-    const entrySide = OPPOSITE[direction];
-
+    const connections = TILE_CONNECTIONS[tracks.get(nextIndex)];
+    const entrySide = OPPOSITE[state.direction];
     if (!connections || !connections.includes(entrySide)) {
-      return {
-        path,
+      deadEnd ||= {
+        path: state.path,
         errorIndex: nextIndex,
         message: `Route breaks at row ${row + 1}, column ${col + 1}.`,
       };
+      continue;
     }
 
-    visited.add(nextIndex);
-    path.push(nextIndex);
-    direction = connections.find((connection) => connection !== entrySide);
-    current = { row, col };
+    const entryKey = `${nextIndex}:${entrySide}`;
+    if (explored.has(entryKey)) continue;
+    explored.add(entryKey);
+
+    const exits = connections.filter((connection) => connection !== entrySide);
+    exits.sort((a, b) => Number(b === state.direction) - Number(a === state.direction));
+    exits.forEach((direction) => {
+      queue.push({
+        row,
+        col,
+        direction,
+        path: [...state.path, nextIndex],
+      });
+    });
   }
 
-  return { path, errorIndex: null, message: "The cargo could not find a clear route." };
+  return deadEnd || {
+    path: [startIndex],
+    errorIndex: null,
+    message: "The cargo could not find a clear route.",
+  };
 }
 
 function wait(milliseconds) {
@@ -315,6 +392,7 @@ function resetTracks() {
   if (isDispatching) return;
   tracks = new Map(INITIAL_TRACKS);
   cargoIndex = indexOf(START.row, START.col);
+  selectedIndex = null;
   setStatus("Two gaps remain in the route.", "neutral");
   renderBoard();
 }
@@ -323,20 +401,9 @@ dispatchButton.addEventListener("click", dispatchCargo);
 resetButton.addEventListener("click", resetTracks);
 soundButtons.forEach((button) => button.addEventListener("click", toggleSound));
 document.querySelector("#play-button").addEventListener("click", startGame);
-document.querySelector("#instructions-button").addEventListener("click", () => {
-  instructionsDialog.showModal();
-  playTone(520, 0.1);
-});
-document.querySelector("#close-instructions").addEventListener("click", () => {
-  instructionsDialog.close();
-});
-document.querySelector("#dialog-play-button").addEventListener("click", () => {
-  instructionsDialog.close();
-  startGame();
-});
+document.querySelector("#instructions-button").addEventListener("click", showInstructions);
+document.querySelector("#guide-back-button").addEventListener("click", showMainMenu);
+document.querySelector("#guide-play-button").addEventListener("click", startGame);
 document.querySelector("#main-menu-button").addEventListener("click", showMainMenu);
-instructionsDialog.addEventListener("click", (event) => {
-  if (event.target === instructionsDialog) instructionsDialog.close();
-});
 syncSoundButtons();
 renderBoard();

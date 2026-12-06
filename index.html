@@ -97,19 +97,147 @@
       </footer>
     </main>
 
-    <dialog class="instructions-dialog" id="instructions-dialog" aria-labelledby="instructions-title">
-      <div class="dialog-topline"><span><span class="dialog-status-dot"></span> FIELD GUIDE / 001</span><button type="button" class="dialog-close" id="close-instructions" aria-label="Close instructions">×</button></div>
-      <div class="dialog-icon" aria-hidden="true">✦</div>
-      <h2 id="instructions-title">Find your way home.</h2>
-      <p class="dialog-intro">The magnetic field has a mind of its own. Help the prism find a clear path from Polar to Nova.</p>
-      <ol class="instruction-steps">
-        <li><span>01</span><div><b>Lay a rail</b><small>Tap an empty tile to place a magnetic rail.</small></div></li>
-        <li><span>02</span><div><b>Find the right angle</b><small>Tap a rail again to cycle through its shapes.</small></div></li>
-        <li><span>03</span><div><b>Send the prism</b><small>Connect the glowing gaps, then dispatch your cargo.</small></div></li>
-      </ol>
-      <button type="button" class="dialog-play-button" id="dialog-play-button">GOT IT — LET'S PLAY <span aria-hidden="true">↗</span></button>
-      <p class="dialog-footnote">TIP: Start with the two glowing spaces in the track.</p>
-    </dialog>
+    <main class="instructions-screen" id="instructions-screen" aria-labelledby="guide-title" hidden>
+      <header class="guide-topbar">
+        <a class="brand" href="#" aria-label="Refract Magnetic Railways">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>REFRACT <span class="brand-light">RAILWAYS</span></span>
+        </a>
+        <div class="guide-topbar-actions">
+          <span class="guide-edition"><span class="online-dot"></span> FIELD GUIDE <span>/</span> 001</span>
+          <button type="button" class="guide-back-button" id="guide-back-button">
+            <span aria-hidden="true">←</span> BACK TO MAIN MENU
+          </button>
+          <button type="button" class="sound-toggle guide-sound-toggle" id="guide-sound-button" aria-pressed="false">
+            <span class="sound-icon" aria-hidden="true">♫</span>
+            <span>SOUND</span>
+            <span class="sound-state">OFF</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="guide-content">
+        <div class="guide-heading">
+          <div class="guide-kicker"><span class="kicker-line"></span> YOUR FIRST MAGNETIC RAILWAY</div>
+          <h1 id="guide-title" tabindex="-1">A little guide to<br /><span>getting there.</span></h1>
+          <p>Six quick steps to bring the prism safely home.</p>
+        </div>
+
+        <article class="objective-card">
+          <div class="objective-copy">
+            <span class="objective-label"><span>✦</span> THE MISSION</span>
+            <h2>One little cargo.<br />One long way home.</h2>
+            <p>Guide the prism from Polar Station to Nova Station. Build a continuous railway and make sure every turn connects.</p>
+          </div>
+          <div class="objective-route" aria-label="Route from Polar Station through the prism to Nova Station">
+            <div class="objective-station polar-station">
+              <span class="objective-station-icon" aria-hidden="true">⌂</span>
+              <span><b>POLAR</b><small>START</small></span>
+            </div>
+            <span class="objective-track track-left" aria-hidden="true"></span>
+            <span class="objective-cargo" aria-label="Prism cargo">✦</span>
+            <span class="objective-track track-right" aria-hidden="true"></span>
+            <div class="objective-station nova-station">
+              <span class="objective-station-icon" aria-hidden="true">⌖</span>
+              <span><b>NOVA</b><small>DESTINATION</small></span>
+            </div>
+          </div>
+          <span class="objective-watermark" aria-hidden="true">01</span>
+        </article>
+
+        <div class="guide-steps">
+          <article class="guide-step-card">
+            <div class="step-topline"><span class="step-number">01</span><span class="step-category">PLACE</span></div>
+            <div class="step-illustration placement-illustration" aria-hidden="true">
+              <div class="sample-grid">
+                <i></i><i></i><i></i>
+                <i></i><i class="sample-empty"><span>+</span></i><i></i>
+                <i></i><i></i><i></i>
+              </div>
+              <span class="tap-cursor">↖</span>
+            </div>
+            <h3>Lay a piece</h3>
+            <p>Choose an empty cell on the grid to place a new section of magnetic rail.</p>
+            <div class="step-tip"><span>↖</span> Tap an empty square</div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="step-topline"><span class="step-number">02</span><span class="step-category">ROTATE</span></div>
+            <div class="step-illustration rotation-illustration" aria-hidden="true">
+              <span class="sample-track horizontal-track"></span>
+              <span class="rotate-arrow">↻</span>
+              <span class="sample-track corner-track"></span>
+              <span class="rotate-spark">✦</span>
+            </div>
+            <h3>Turn the track</h3>
+            <p>Click or tap a rail piece to cycle through straight and curved track shapes.</p>
+            <div class="step-tip"><span>↻</span> Tap a rail to rotate</div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="step-topline"><span class="step-number">03</span><span class="step-category">CONNECT</span></div>
+            <div class="step-illustration connection-illustration" aria-hidden="true">
+              <span class="connection-node node-start">S</span>
+              <span class="connection-rail rail-one"></span>
+              <span class="connection-rail rail-turn"></span>
+              <span class="connection-rail rail-two"></span>
+              <span class="connection-node node-end">N</span>
+              <span class="connection-check">✓</span>
+            </div>
+            <h3>Mind the magnets</h3>
+            <p>Line up each piece end-to-end. The whole path must run from Polar to Nova without a break.</p>
+            <div class="step-tip"><span>⌁</span> Match every connection</div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="step-topline"><span class="step-number">04</span><span class="step-category">DISPATCH</span></div>
+            <div class="step-illustration dispatch-illustration" aria-hidden="true">
+              <span class="dispatch-orbit orbit-small"></span>
+              <span class="dispatch-orbit orbit-large"></span>
+              <span class="dispatch-prism">✦</span>
+              <span class="dispatch-trail"></span>
+              <span class="dispatch-play">▶</span>
+            </div>
+            <h3>Send the cargo</h3>
+            <p>Once the route is connected, press <strong>Dispatch Cargo</strong> to send the prism along the rails.</p>
+            <div class="step-tip"><span>▶</span> Watch your route come alive</div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="step-topline"><span class="step-number">05</span><span class="step-category">RESET</span></div>
+            <div class="step-illustration reset-illustration" aria-hidden="true">
+              <span class="reset-loop">↺</span>
+              <span class="reset-rail reset-rail-one"></span>
+              <span class="reset-rail reset-rail-two"></span>
+              <span class="reset-star">✦</span>
+            </div>
+            <h3>Try another way</h3>
+            <p>Made a wrong turn? Press <strong>Reset Tracks</strong> to restore the puzzle and start fresh.</p>
+            <div class="step-tip"><span>↺</span> Your route, back to the start</div>
+          </article>
+
+          <article class="guide-step-card final-step-card">
+            <div class="step-topline"><span class="step-number">✦</span><span class="step-category">YOU'RE READY</span></div>
+            <div class="step-illustration ready-illustration" aria-hidden="true">
+              <span class="ready-star star-a">✦</span>
+              <span class="ready-star star-b">✧</span>
+              <span class="ready-badge">✓</span>
+              <span class="ready-star star-c">✧</span>
+            </div>
+            <h3>Trust the pull</h3>
+            <p>Start with the glowing gaps, connect each turn, and bring your prism safely home.</p>
+            <div class="step-tip"><span>⌂</span> Polar → Nova</div>
+          </article>
+        </div>
+
+        <div class="guide-bottom">
+          <span><span class="bottom-spark">✦</span> ALIGN THE POLARITY. TRUST THE PULL.</span>
+          <button type="button" class="guide-play-button" id="guide-play-button">
+            <span aria-hidden="true">▶</span> START PLAYING <span class="guide-play-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+    </main>
 
     <main class="game-shell" id="game-shell" hidden>
       <header class="topbar">
@@ -141,7 +269,7 @@
             </div>
             <div id="game-board" class="game-board" role="grid" aria-label="7 by 7 magnetic railway grid"></div>
             <div class="board-footer">
-              <span><span class="legend-swatch"></span> ACTIVE MAGNETIC RAIL</span>
+              <span id="selection-hint"><span class="legend-swatch"></span> TAP A TILE TO SELECT</span>
               <span id="rail-count">09 RAIL SECTIONS</span>
             </div>
           </section>
@@ -161,14 +289,15 @@
 
           <div class="guide-card">
             <div class="section-title"><span class="number-badge">01</span> BUILD YOUR TRACK</div>
-            <p>Tap any rail tile to rotate it. Tap an empty tile to lay a rail.</p>
-            <div class="rail-legend" aria-label="Rail tile rotation order">
+            <p>Tap an empty cell to lay a rail. Tap any tile to rotate straight, curved and junction tracks.</p>
+            <div class="rail-legend" aria-label="Straight, curved and junction rail examples">
               <span class="legend-tile"><i class="mini-rail rail-horizontal"></i></span>
               <span class="legend-arrow">→</span>
               <span class="legend-tile"><i class="mini-rail rail-vertical"></i></span>
               <span class="legend-arrow">→</span>
               <span class="legend-tile"><i class="mini-rail rail-corner"></i></span>
-              <span class="legend-more">…</span>
+              <span class="legend-arrow">→</span>
+              <span class="legend-tile"><i class="mini-rail rail-junction"></i></span>
             </div>
             <div class="hint-line"><span class="hint-star">✦</span> Start with the two glowing gaps.</div>
           </div>
