@@ -5,6 +5,13 @@ const statusIcon = document.querySelector("#status-icon");
 const statusMessage = document.querySelector("#status-message");
 const dispatchButton = document.querySelector("#dispatch-button");
 const resetButton = document.querySelector("#reset-button");
+const mainMenu = document.querySelector("#main-menu");
+const gameShell = document.querySelector("#game-shell");
+const instructionsDialog = document.querySelector("#instructions-dialog");
+const soundButtons = [
+  document.querySelector("#menu-sound-button"),
+  document.querySelector("#game-sound-button"),
+].filter(Boolean);
 
 const SIZE = 7;
 const START = { row: 3, col: 0 };
@@ -44,6 +51,60 @@ const INITIAL_TRACKS = new Map([
 let tracks = new Map(INITIAL_TRACKS);
 let cargoIndex = indexOf(START.row, START.col);
 let isDispatching = false;
+let soundEnabled = false;
+let soundContext;
+
+function playTone(frequency, duration = 0.12, waveform = "sine") {
+  if (!soundEnabled) return;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+
+  soundContext ||= new AudioContextClass();
+  if (soundContext.state === "suspended") void soundContext.resume();
+
+  const oscillator = soundContext.createOscillator();
+  const volume = soundContext.createGain();
+  const start = soundContext.currentTime;
+
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(frequency, start);
+  volume.gain.setValueAtTime(0.0001, start);
+  volume.gain.exponentialRampToValueAtTime(0.045, start + 0.015);
+  volume.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  oscillator.connect(volume);
+  volume.connect(soundContext.destination);
+  oscillator.start(start);
+  oscillator.stop(start + duration);
+}
+
+function syncSoundButtons() {
+  soundButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(soundEnabled));
+    button.setAttribute("aria-label", soundEnabled ? "Turn sound off" : "Turn sound on");
+    button.querySelector(".sound-state").textContent = soundEnabled ? "ON" : "OFF";
+  });
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  syncSoundButtons();
+  if (soundEnabled) playTone(660, 0.18);
+}
+
+function startGame() {
+  mainMenu.hidden = true;
+  gameShell.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.querySelector("#game-title").focus({ preventScroll: true });
+}
+
+function showMainMenu() {
+  gameShell.hidden = true;
+  mainMenu.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.querySelector("#play-button").focus({ preventScroll: true });
+}
 
 function indexOf(row, col) {
   return row * SIZE + col;
@@ -145,6 +206,7 @@ function rotateTile(index) {
     tracks.set(index, nextType);
   }
 
+  playTone(350 + (index % 5) * 55, 0.09, "triangle");
   clearStatus();
   renderBoard();
 }
@@ -220,6 +282,7 @@ async function dispatchCargo() {
 
   const route = findRoute();
   if (route.errorIndex !== null) {
+    playTone(180, 0.2, "sawtooth");
     setStatus(route.message, "error");
     const brokenCell = boardElement.querySelector(`[data-index="${route.errorIndex}"]`);
     brokenCell?.classList.add("route-broken");
@@ -236,6 +299,7 @@ async function dispatchCargo() {
 
   for (const index of route.path) {
     cargoIndex = index;
+    playTone(450 + (index % SIZE) * 60, 0.12, "sine");
     renderBoard();
     await wait(230);
   }
@@ -243,6 +307,7 @@ async function dispatchCargo() {
   isDispatching = false;
   dispatchButton.disabled = false;
   resetButton.disabled = false;
+  playTone(880, 0.3, "triangle");
   setStatus("Delivery complete! The prism reached Nova Station.", "success");
 }
 
@@ -256,4 +321,22 @@ function resetTracks() {
 
 dispatchButton.addEventListener("click", dispatchCargo);
 resetButton.addEventListener("click", resetTracks);
+soundButtons.forEach((button) => button.addEventListener("click", toggleSound));
+document.querySelector("#play-button").addEventListener("click", startGame);
+document.querySelector("#instructions-button").addEventListener("click", () => {
+  instructionsDialog.showModal();
+  playTone(520, 0.1);
+});
+document.querySelector("#close-instructions").addEventListener("click", () => {
+  instructionsDialog.close();
+});
+document.querySelector("#dialog-play-button").addEventListener("click", () => {
+  instructionsDialog.close();
+  startGame();
+});
+document.querySelector("#main-menu-button").addEventListener("click", showMainMenu);
+instructionsDialog.addEventListener("click", (event) => {
+  if (event.target === instructionsDialog) instructionsDialog.close();
+});
+syncSoundButtons();
 renderBoard();

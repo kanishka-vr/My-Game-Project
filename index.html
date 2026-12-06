@@ -9,20 +9,128 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="game-shell">
+    <main class="main-menu" id="main-menu" aria-labelledby="menu-title">
+      <div class="menu-orbit orbit-one" aria-hidden="true"></div>
+      <div class="menu-orbit orbit-two" aria-hidden="true"></div>
+      <header class="menu-topbar">
+        <a class="brand" href="#" aria-label="Refract Magnetic Railways home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>REFRACT <span class="brand-light">RAILWAYS</span></span>
+        </a>
+        <span class="menu-build"><span class="online-dot"></span> MAGNETIC PUZZLE SYSTEM <span class="build-divider">/</span> v1.0</span>
+      </header>
+
+      <div class="menu-content">
+        <section class="menu-copy">
+          <div class="menu-kicker"><span class="kicker-line"></span> A PUZZLE ADVENTURE THROUGH THE IMPOSSIBLE</div>
+          <h1 class="menu-title" id="menu-title">Refract<br /><span>Magnetic</span><br />Railways<span class="title-period">.</span></h1>
+          <p class="menu-description">Bend the rails. Harness the pull.<br />Bring every little prism safely home.</p>
+          <div class="menu-actions">
+            <button type="button" class="menu-play-button" id="play-button">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span>PLAY GAME</span>
+              <span class="menu-button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="menu-secondary-button" id="instructions-button">
+              <span class="info-icon" aria-hidden="true">?</span>
+              <span>HOW TO PLAY</span>
+            </button>
+          </div>
+          <button type="button" class="sound-toggle menu-sound-toggle" id="menu-sound-button" aria-pressed="false">
+            <span class="sound-icon" aria-hidden="true">♫</span>
+            <span>SOUND</span>
+            <span class="sound-state">OFF</span>
+          </button>
+        </section>
+
+        <div class="menu-art" aria-hidden="true">
+          <div class="art-caption art-caption-top"><span class="caption-dot"></span> POLAR MAGNETIC LINE <span>07 — 01</span></div>
+          <div class="art-ambient ambient-a"></div>
+          <div class="art-ambient ambient-b"></div>
+          <svg class="railway-art" viewBox="0 0 560 440" fill="none">
+            <defs>
+              <linearGradient id="railGradient" x1="86" y1="334" x2="464" y2="105" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6CE9E8" />
+                <stop offset=".48" stop-color="#B0A0FF" />
+                <stop offset="1" stop-color="#FFB28A" />
+              </linearGradient>
+              <linearGradient id="podGradient" x1="248" y1="141" x2="319" y2="212" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF1A8" />
+                <stop offset=".48" stop-color="#FFAD86" />
+                <stop offset="1" stop-color="#B28BFF" />
+              </linearGradient>
+              <filter id="railGlow" x="30" y="34" width="500" height="372" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+            </defs>
+            <path d="M75 332H191C222 332 247 307 247 276V169C247 138 272 113 303 113H413C444 113 469 138 469 169V260" stroke="url(#railGradient)" stroke-width="14" stroke-linecap="round" opacity=".27" filter="url(#railGlow)" />
+            <path d="M75 332H191C222 332 247 307 247 276V169C247 138 272 113 303 113H413C444 113 469 138 469 169V260" stroke="#131B35" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M75 326H191C219 326 241 304 241 276V169C241 135 269 107 303 107H413C447 107 475 135 475 169V260" stroke="url(#railGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M75 338H191C226 338 253 311 253 276V169C253 145 279 119 303 119H413C437 119 463 145 463 169V260" stroke="#C9D8F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".68" />
+            <path d="M132 326V338M176 326V338M235 304L247 309M235 259H247M241 204H253M263 113L269 125M318 101V113M373 101V113M437 119L445 109M469 203H481" stroke="#7787AD" stroke-width="3" stroke-linecap="round" opacity=".6" />
+            <circle cx="75" cy="332" r="20" fill="#172443" stroke="#6CE9E8" stroke-width="2" />
+            <circle cx="75" cy="332" r="8" fill="#6CE9E8" />
+            <circle cx="475" cy="260" r="20" fill="#2D2342" stroke="#FFB28A" stroke-width="2" />
+            <circle cx="475" cy="260" r="8" fill="#FFB28A" />
+            <g transform="translate(282 158) rotate(45)">
+              <rect x="-32" y="-32" width="64" height="64" rx="13" fill="#342D52" stroke="url(#podGradient)" stroke-width="2" />
+              <rect x="-21" y="-21" width="42" height="42" rx="8" fill="url(#podGradient)" />
+              <path d="M0 -12L3.8 -3.8L12 0L3.8 3.8L0 12L-3.8 3.8L-12 0L-3.8 -3.8L0 -12Z" fill="#FFF7D6" />
+            </g>
+            <path d="M178 174C164 153 164 129 177 109M195 183C176 153 179 128 193 111M374 317C390 338 390 362 377 382M357 308C376 338 373 363 359 380" stroke="#8E8BFF" stroke-width="2" stroke-linecap="round" opacity=".7" />
+            <circle cx="131" cy="111" r="3" fill="#FFCB89" />
+            <circle cx="404" cy="57" r="4" fill="#6CE9E8" />
+            <circle cx="500" cy="139" r="3" fill="#C5AEFF" />
+            <path d="M434 71L437 79L445 82L437 85L434 93L431 85L423 82L431 79L434 71Z" fill="#D6C8FF" opacity=".78" />
+            <path d="M133 243L136 250L143 253L136 256L133 263L130 256L123 253L130 250L133 243Z" fill="#8CF0E7" opacity=".8" />
+          </svg>
+          <div class="art-label label-departure"><span class="station-label-dot"></span><span><b>POLAR</b><small>DEPARTURE</small></span></div>
+          <div class="art-label label-arrival"><span class="station-label-dot arrival-dot"></span><span><b>NOVA</b><small>DESTINATION</small></span></div>
+          <div class="art-tag"><span>✦</span> FOLLOW THE FIELD</div>
+          <div class="art-caption art-caption-bottom"><span>FIG. 01</span> A LITTLE LIGHT, A LONG WAY HOME <span>✧</span></div>
+        </div>
+      </div>
+
+      <footer class="menu-footer">
+        <span><span class="footer-spark">✦</span> A SMALL, STRANGE WORLD BY REFRACT RAILWAYS</span>
+        <span>ALIGN THE POLARITY. TRUST THE PULL.</span>
+      </footer>
+    </main>
+
+    <dialog class="instructions-dialog" id="instructions-dialog" aria-labelledby="instructions-title">
+      <div class="dialog-topline"><span><span class="dialog-status-dot"></span> FIELD GUIDE / 001</span><button type="button" class="dialog-close" id="close-instructions" aria-label="Close instructions">×</button></div>
+      <div class="dialog-icon" aria-hidden="true">✦</div>
+      <h2 id="instructions-title">Find your way home.</h2>
+      <p class="dialog-intro">The magnetic field has a mind of its own. Help the prism find a clear path from Polar to Nova.</p>
+      <ol class="instruction-steps">
+        <li><span>01</span><div><b>Lay a rail</b><small>Tap an empty tile to place a magnetic rail.</small></div></li>
+        <li><span>02</span><div><b>Find the right angle</b><small>Tap a rail again to cycle through its shapes.</small></div></li>
+        <li><span>03</span><div><b>Send the prism</b><small>Connect the glowing gaps, then dispatch your cargo.</small></div></li>
+      </ol>
+      <button type="button" class="dialog-play-button" id="dialog-play-button">GOT IT — LET'S PLAY <span aria-hidden="true">↗</span></button>
+      <p class="dialog-footnote">TIP: Start with the two glowing spaces in the track.</p>
+    </dialog>
+
+    <main class="game-shell" id="game-shell" hidden>
       <header class="topbar">
         <a class="brand" href="#" aria-label="Refract Magnetic Railways home">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <span>REFRACT <span class="brand-light">RAILWAYS</span></span>
         </a>
-        <div class="topbar-note"><span class="online-dot"></span> MAGNETIC PUZZLE SYSTEM</div>
+        <div class="topbar-actions">
+          <div class="topbar-note"><span class="online-dot"></span> MAGNETIC PUZZLE SYSTEM</div>
+          <button type="button" class="sound-toggle game-sound-toggle" id="game-sound-button" aria-pressed="false" aria-label="Turn sound on">
+            <span class="sound-icon" aria-hidden="true">♫</span><span class="sound-state">OFF</span>
+          </button>
+          <button type="button" class="main-menu-button" id="main-menu-button"><span aria-hidden="true">←</span> MAIN MENU</button>
+        </div>
       </header>
 
       <section class="game-layout" aria-labelledby="game-title">
         <div class="game-main">
           <div class="intro">
             <div class="eyebrow"><span class="eyebrow-line"></span> ROUTE 01 · THE PRISM PASS</div>
-            <h1 id="game-title">Refract <span>Magnetic</span><br class="mobile-break" /> Railways</h1>
+            <h1 id="game-title" tabindex="-1">Refract <span>Magnetic</span><br class="mobile-break" /> Railways</h1>
             <p class="intro-copy">Bend the magnetic rails. Get the cargo home.</p>
           </div>
 
