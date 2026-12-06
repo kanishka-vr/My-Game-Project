@@ -33,14 +33,25 @@
             </button>
             <button type="button" class="menu-secondary-button" id="instructions-button">
               <span class="info-icon" aria-hidden="true">?</span>
-              <span>HOW TO PLAY</span>
+              <span id="instructions-button-label">HOW TO PLAY</span>
             </button>
           </div>
+          <button type="button" class="menu-level-button" id="levels-button">
+            <span aria-hidden="true">▦</span>
+            <span>CHOOSE A LEVEL</span>
+            <span class="menu-level-progress" id="menu-level-progress">1 / 10 OPEN</span>
+            <span aria-hidden="true">↗</span>
+          </button>
           <button type="button" class="sound-toggle menu-sound-toggle" id="menu-sound-button" aria-pressed="false">
             <span class="sound-icon" aria-hidden="true">♫</span>
             <span>SOUND</span>
             <span class="sound-state">OFF</span>
           </button>
+          <div class="volume-control menu-volume-control">
+            <label for="menu-volume-slider">AUDIO VOLUME</label>
+            <input class="volume-slider" id="menu-volume-slider" type="range" min="0" max="100" step="1" value="35" aria-label="Music and sound effect volume" />
+            <output class="volume-value" for="menu-volume-slider">35%</output>
+          </div>
         </section>
 
         <div class="menu-art" aria-hidden="true">
@@ -104,7 +115,7 @@
           <span>REFRACT <span class="brand-light">RAILWAYS</span></span>
         </a>
         <div class="guide-topbar-actions">
-          <span class="guide-edition"><span class="online-dot"></span> FIELD GUIDE <span>/</span> 001</span>
+          <span class="guide-edition"><span class="online-dot"></span> INTERACTIVE TUTORIAL <span>/</span> 009</span>
           <button type="button" class="guide-back-button" id="guide-back-button">
             <span aria-hidden="true">←</span> BACK TO MAIN MENU
           </button>
@@ -120,7 +131,7 @@
         <div class="guide-heading">
           <div class="guide-kicker"><span class="kicker-line"></span> YOUR FIRST MAGNETIC RAILWAY</div>
           <h1 id="guide-title" tabindex="-1">A little guide to<br /><span>getting there.</span></h1>
-          <p>Six quick steps to bring the prism safely home.</p>
+          <p>Nine short lessons. Learn the controls, then guide your first cargo home.</p>
         </div>
 
         <article class="objective-card">
@@ -145,8 +156,16 @@
           <span class="objective-watermark" aria-hidden="true">01</span>
         </article>
 
-        <div class="guide-steps">
-          <article class="guide-step-card">
+        <div class="tutorial-progress" role="progressbar" aria-label="Tutorial progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1">
+          <div class="tutorial-progress-labels">
+            <span id="tutorial-step-count">STEP 01 OF 09</span>
+            <strong id="tutorial-step-title">PLACE A RAIL</strong>
+          </div>
+          <div class="tutorial-progress-track"><span id="tutorial-progress-fill"></span></div>
+        </div>
+
+        <div class="guide-steps" id="tutorial-step-stage" aria-live="polite" aria-atomic="true">
+          <article class="guide-step-card" data-control-title="Railway grid · empty cell" data-control-hint="Tap an empty square to place a straight rail.">
             <div class="step-topline"><span class="step-number">01</span><span class="step-category">PLACE</span></div>
             <div class="step-illustration placement-illustration" aria-hidden="true">
               <div class="sample-grid">
@@ -157,11 +176,11 @@
               <span class="tap-cursor">↖</span>
             </div>
             <h3>Lay a piece</h3>
-            <p>Choose an empty cell on the grid to place a new section of magnetic rail.</p>
-            <div class="step-tip"><span>↖</span> Tap an empty square</div>
+            <p>Start by tapping an empty cell on the 7 × 7 board. A straight rail appears there; glowing gaps are useful places to begin.</p>
+            <div class="step-tip"><span>↖</span> Place · tap an empty cell</div>
           </article>
 
-          <article class="guide-step-card">
+          <article class="guide-step-card" data-control-title="Railway grid · placed rail" data-control-hint="Tap an existing rail to cycle its shape and direction." hidden>
             <div class="step-topline"><span class="step-number">02</span><span class="step-category">ROTATE</span></div>
             <div class="step-illustration rotation-illustration" aria-hidden="true">
               <span class="sample-track horizontal-track"></span>
@@ -170,27 +189,65 @@
               <span class="rotate-spark">✦</span>
             </div>
             <h3>Turn the track</h3>
-            <p>Click or tap a rail piece to cycle through straight and curved track shapes.</p>
-            <div class="step-tip"><span>↻</span> Tap a rail to rotate</div>
+            <p>Tap a rail again to cycle through straight, curved and junction pieces. Rotate until its open ends face the rails you want to join.</p>
+            <div class="step-tip"><span>↻</span> Rotate · tap a placed rail</div>
           </article>
 
-          <article class="guide-step-card">
-            <div class="step-topline"><span class="step-number">03</span><span class="step-category">CONNECT</span></div>
+          <article class="guide-step-card" data-control-title="Magnetic controls · N+ / S−" data-control-hint="Choose a pole, switch pole mode on, then tap a magnetic rail." hidden>
+            <div class="step-topline"><span class="step-number">03</span><span class="step-category">POLARITY</span></div>
+            <div class="step-illustration polarity-illustration" aria-hidden="true">
+              <span class="polarity-example north-pole">N<span>+</span><small>NORTH</small></span>
+              <span class="polarity-switch-example">⇄</span>
+              <span class="polarity-example south-pole">S<span>−</span><small>SOUTH</small></span>
+              <span class="polarity-mode-example">POLE SWITCH · ON</span>
+            </div>
+            <h3>Choose North or South</h3>
+            <p>The cargo is North (+). Select N+ or S− in the polarity controls, switch Pole Switch on, then tap a magnetic rail to change its pole.</p>
+            <div class="step-tip"><span>±</span> Polarity · choose a pole, then a rail</div>
+          </article>
+
+          <article class="guide-step-card" data-control-title="Magnetic rails · N+ repels / S− attracts" data-control-hint="Polarity changes cargo speed and magnetic feedback, not track connections." hidden>
+            <div class="step-topline"><span class="step-number">04</span><span class="step-category">MAGNETISM</span></div>
+            <div class="step-illustration magnetic-illustration" aria-hidden="true">
+              <div class="magnetic-example attract-example"><span class="magnetic-pole">S−</span><span class="magnetic-force">››</span><span class="magnetic-cargo">✦</span><small>ATTRACT · FASTER</small></div>
+              <div class="magnetic-example repel-example"><span class="magnetic-pole">N+</span><span class="magnetic-force">‹</span><span class="magnetic-cargo">✦</span><small>REPEL · SLOWER</small></div>
+            </div>
+            <h3>Harness the magnetic pull</h3>
+            <p>Opposite poles attract: S− pulls the North cargo along faster. Matching North poles repel it and slow it down. Every rail still needs a valid route connection.</p>
+            <div class="step-tip"><span>⌁</span> S− attracts · N+ repels</div>
+          </article>
+
+          <article class="guide-step-card" data-control-title="Refractor controls · arrow + mode" data-control-hint="Choose an exit direction, turn Refractor mode on, then tap a rail." hidden>
+            <div class="step-topline"><span class="step-number">05</span><span class="step-category">REFRACT</span></div>
+            <div class="step-illustration refraction-illustration" aria-hidden="true">
+              <span class="refraction-input">→</span>
+              <span class="refraction-prism">✦</span>
+              <span class="refraction-output">↑</span>
+              <span class="refraction-label input-label">IN</span>
+              <span class="refraction-label output-label">OUT</span>
+            </div>
+            <h3>Bend the route with refraction</h3>
+            <p>Choose an arrow direction, turn Refractor mode on, then tap a rail to set it. The cargo exits in the arrow’s direction only when a connected rail leads that way.</p>
+            <div class="step-tip"><span>↗</span> Refractor · set an arrow and matching exit</div>
+          </article>
+
+          <article class="guide-step-card" data-control-title="Railway grid · matching rail ends" data-control-hint="Green dots are connected; red dots show open ends to fix." hidden>
+            <div class="step-topline"><span class="step-number">06</span><span class="step-category">CONNECT</span></div>
             <div class="step-illustration connection-illustration" aria-hidden="true">
-              <span class="connection-node node-start">S</span>
+              <span class="connection-node node-start">P</span>
               <span class="connection-rail rail-one"></span>
               <span class="connection-rail rail-turn"></span>
               <span class="connection-rail rail-two"></span>
               <span class="connection-node node-end">N</span>
               <span class="connection-check">✓</span>
             </div>
-            <h3>Mind the magnets</h3>
-            <p>Line up each piece end-to-end. The whole path must run from Polar to Nova without a break.</p>
-            <div class="step-tip"><span>⌁</span> Match every connection</div>
+            <h3>Connect every railway</h3>
+            <p>Join Polar to Nova with rail ends that meet. Green dots mark connected ends; red dots and the route message point out gaps or mismatches. Refractors must also exit onto a connected rail.</p>
+            <div class="step-tip"><span>⌁</span> Follow the route status · close every gap</div>
           </article>
 
-          <article class="guide-step-card">
-            <div class="step-topline"><span class="step-number">04</span><span class="step-category">DISPATCH</span></div>
+          <article class="guide-step-card" data-control-title="Dispatch Cargo · send the prism" data-control-hint="Dispatch only after the route status confirms Polar to Nova is connected." hidden>
+            <div class="step-topline"><span class="step-number">07</span><span class="step-category">DISPATCH</span></div>
             <div class="step-illustration dispatch-illustration" aria-hidden="true">
               <span class="dispatch-orbit orbit-small"></span>
               <span class="dispatch-orbit orbit-large"></span>
@@ -199,43 +256,84 @@
               <span class="dispatch-play">▶</span>
             </div>
             <h3>Send the cargo</h3>
-            <p>Once the route is connected, press <strong>Dispatch Cargo</strong> to send the prism along the rails.</p>
-            <div class="step-tip"><span>▶</span> Watch your route come alive</div>
+            <p>When the route status says Polar → Nova is connected, press <strong>Dispatch Cargo</strong>. Watch the prism follow the rails; a blocked route shows where to adjust.</p>
+            <div class="step-tip"><span>▶</span> Dispatch · test the connected route</div>
           </article>
 
-          <article class="guide-step-card">
-            <div class="step-topline"><span class="step-number">05</span><span class="step-category">RESET</span></div>
+          <article class="guide-step-card" data-control-title="Score + countdown · game HUD" data-control-hint="Keep an eye on time; efficient edits and remaining seconds raise your score." hidden>
+            <div class="step-topline"><span class="step-number">08</span><span class="step-category">SCORE & TIME</span></div>
+            <div class="step-illustration score-timer-illustration" aria-hidden="true">
+              <div class="mini-hud timer-example"><small>TIME LEFT</small><strong>01:24</strong><span>LIMIT 01:30</span></div>
+              <div class="mini-hud score-example"><small>PROJECTED SCORE</small><strong>1,200 <i>PTS</i></strong><span>TIME BONUS + MOVE BONUS</span></div>
+            </div>
+            <h3>Race the clock, earn your score</h3>
+            <p>The countdown starts when a level begins; pause if you need a break. Deliver before time runs out. Fewer edits, fewer failed dispatches and more time remaining improve your score.</p>
+            <div class="step-tip"><span>◷</span> HUD · time remaining helps your score</div>
+          </article>
+
+          <article class="guide-step-card final-step-card" data-control-title="Reset Tracks · start this puzzle over" data-control-hint="Reset restores the current level layout and cargo position." hidden>
+            <div class="step-topline"><span class="step-number">09</span><span class="step-category">RESET</span></div>
             <div class="step-illustration reset-illustration" aria-hidden="true">
               <span class="reset-loop">↺</span>
               <span class="reset-rail reset-rail-one"></span>
               <span class="reset-rail reset-rail-two"></span>
               <span class="reset-star">✦</span>
             </div>
-            <h3>Try another way</h3>
-            <p>Made a wrong turn? Press <strong>Reset Tracks</strong> to restore the puzzle and start fresh.</p>
-            <div class="step-tip"><span>↺</span> Your route, back to the start</div>
-          </article>
-
-          <article class="guide-step-card final-step-card">
-            <div class="step-topline"><span class="step-number">✦</span><span class="step-category">YOU'RE READY</span></div>
-            <div class="step-illustration ready-illustration" aria-hidden="true">
-              <span class="ready-star star-a">✦</span>
-              <span class="ready-star star-b">✧</span>
-              <span class="ready-badge">✓</span>
-              <span class="ready-star star-c">✧</span>
-            </div>
-            <h3>Trust the pull</h3>
-            <p>Start with the glowing gaps, connect each turn, and bring your prism safely home.</p>
-            <div class="step-tip"><span>⌂</span> Polar → Nova</div>
+            <h3>Need a fresh start?</h3>
+            <p>Press <strong>Reset Tracks</strong> to restore the current puzzle and put the cargo back at Polar. You can replay this tutorial any time from the main menu.</p>
+            <div class="step-tip"><span>↺</span> Reset · restore this level’s starting layout</div>
           </article>
         </div>
 
-        <div class="guide-bottom">
-          <span><span class="bottom-spark">✦</span> ALIGN THE POLARITY. TRUST THE PULL.</span>
-          <button type="button" class="guide-play-button" id="guide-play-button">
-            <span aria-hidden="true">▶</span> START PLAYING <span class="guide-play-arrow" aria-hidden="true">↗</span>
+        <div class="tutorial-control-spotlight" id="tutorial-control-spotlight" aria-live="polite">
+          <span class="tutorial-spotlight-icon" aria-hidden="true">◎</span>
+          <span class="tutorial-spotlight-copy"><small>IN-GAME CONTROL TO NOTICE</small><strong id="tutorial-control-title">Railway grid · empty cell</strong><span id="tutorial-control-hint">Tap an empty square to place a straight rail.</span></span>
+          <span class="tutorial-spotlight-glow" aria-hidden="true">✦</span>
+        </div>
+
+        <div class="guide-bottom tutorial-navigation">
+          <button type="button" class="tutorial-nav-button tutorial-previous-button" id="tutorial-previous-button" disabled>
+            <span aria-hidden="true">←</span> PREVIOUS
+          </button>
+          <button type="button" class="tutorial-nav-button tutorial-skip-button" id="tutorial-skip-button">SKIP TUTORIAL</button>
+          <button type="button" class="tutorial-nav-button tutorial-next-button" id="tutorial-next-button">
+            NEXT STEP <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="guide-play-button" id="guide-play-button" hidden>
+            <span aria-hidden="true">▶</span> FINISH & PLAY <span class="guide-play-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
+      </section>
+    </main>
+
+    <main class="level-selection-screen" id="level-selection-screen" aria-labelledby="level-selection-title" hidden>
+      <header class="level-selection-topbar">
+        <a class="brand" href="#" aria-label="Refract Magnetic Railways home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>REFRACT <span class="brand-light">RAILWAYS</span></span>
+        </a>
+        <div class="level-selection-topbar-actions">
+          <span class="level-selection-edition"><span class="online-dot"></span> ROUTE ARCHIVE <span>/</span> 010</span>
+          <button type="button" class="sound-toggle level-selection-sound-toggle" id="level-selection-sound-button" aria-pressed="false" aria-label="Turn sound on">
+            <span class="sound-icon" aria-hidden="true">♫</span><span class="sound-state">OFF</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="level-selection-content">
+        <div class="level-selection-heading">
+          <div class="level-selection-kicker"><span class="kicker-line"></span> TEN ROUTES. ONE LITTLE PRISM.</div>
+          <h1 id="level-selection-title" tabindex="-1">Choose your <span>route.</span></h1>
+          <p>Every railway is a new puzzle. Clear a level to unlock the next one.</p>
+          <div class="level-progress-badge" id="level-progress-label" aria-live="polite">1 OF 10 ROUTES AVAILABLE</div>
+        </div>
+
+        <div class="level-grid" id="level-grid" aria-label="Available railway puzzle levels"></div>
+
+        <footer class="level-selection-footer">
+          <span><span aria-hidden="true">✦</span> ALIGN THE POLARITY. TRUST THE PULL.</span>
+          <button type="button" class="level-selection-back-button" id="level-select-back-button"><span aria-hidden="true">←</span> BACK TO MAIN MENU</button>
+        </footer>
       </section>
     </main>
 
@@ -250,16 +348,35 @@
           <button type="button" class="sound-toggle game-sound-toggle" id="game-sound-button" aria-pressed="false" aria-label="Turn sound on">
             <span class="sound-icon" aria-hidden="true">♫</span><span class="sound-state">OFF</span>
           </button>
-          <button type="button" class="main-menu-button" id="main-menu-button"><span aria-hidden="true">←</span> MAIN MENU</button>
+          <button type="button" class="main-menu-button game-levels-button" id="game-levels-button" aria-label="Open level selection"><span aria-hidden="true">▦</span> LEVELS</button>
+          <button type="button" class="main-menu-button" id="pause-game-button" aria-label="Pause game" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> PAUSE</button>
+          <button type="button" class="main-menu-button" id="main-menu-button" aria-label="Return to main menu"><span aria-hidden="true">←</span> MAIN MENU</button>
         </div>
       </header>
 
       <section class="game-layout" aria-labelledby="game-title">
         <div class="game-main">
           <div class="intro">
-            <div class="eyebrow"><span class="eyebrow-line"></span> ROUTE 01 · THE PRISM PASS</div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ROUTE <span id="level-number">01</span> · <span id="level-title">THE PRISM PASS</span></div>
             <h1 id="game-title" tabindex="-1">Refract <span>Magnetic</span><br class="mobile-break" /> Railways</h1>
             <p class="intro-copy">Bend the magnetic rails. Get the cargo home.</p>
+            <div class="score-hud" aria-label="Current level score, personal best, and remaining countdown time">
+              <div class="score-hud-current">
+                <span id="score-display-label">PROJECTED SCORE</span>
+                <div><strong id="current-score">0</strong><small>PTS</small></div>
+              </div>
+              <div class="score-hud-stat">
+                <span>PERSONAL BEST</span>
+                <strong id="current-best-score">—</strong>
+                <small>THIS LEVEL</small>
+              </div>
+              <div class="score-hud-stat">
+                <span>TIME LEFT</span>
+                <strong id="level-timer">00:00</strong>
+                <small id="level-time-limit">LIMIT 01:30</small>
+              </div>
+            </div>
+            <p class="score-hud-note">DELIVERY POINTS · MOVE / TIME BONUSES · EXTRA EDITS / FAILED DISPATCHES DEDUCT</p>
           </div>
 
           <section class="board-frame" aria-label="Railway puzzle">
@@ -271,13 +388,18 @@
             <div class="board-footer">
               <span id="selection-hint"><span class="legend-swatch"></span> TAP A TILE TO SELECT</span>
               <span id="rail-count">09 RAIL SECTIONS</span>
+              <span id="connection-status" class="connection-status" aria-live="polite">Checking railway connections…</span>
+              <span class="connection-legend" aria-label="Rail-end connection markers">
+                <span><i class="connection-key-dot linked"></i> LINKED</span>
+                <span><i class="connection-key-dot open"></i> OPEN</span>
+              </span>
             </div>
           </section>
         </div>
 
         <aside class="control-panel" aria-label="Game controls and instructions">
           <div class="mission-card">
-            <div class="card-eyebrow">CURRENT MISSION <span>01</span></div>
+            <div class="card-eyebrow">CURRENT MISSION <span id="mission-level">01</span></div>
             <div class="mission-heading"><span class="mission-icon">✧</span><h2>Deliver the prism</h2></div>
             <p>Guide the cargo from <strong>Polar Station</strong> to <strong>Nova Station</strong>. Every rail connection must line up.</p>
             <div class="station-route">
@@ -302,6 +424,40 @@
             <div class="hint-line"><span class="hint-star">✦</span> Start with the two glowing gaps.</div>
           </div>
 
+          <div class="magnetic-control-card" aria-label="Magnetic polarity controls">
+            <div class="section-title"><span class="number-badge">N/S</span> MAGNETIC FIELD</div>
+            <p class="magnetic-explanation">Cargo is <strong>North (+)</strong>. South (-) rails attract and speed it up; North (+) rails repel and slow it down.</p>
+            <div class="polarity-legend" aria-label="North repels; South attracts">
+              <span class="polarity-key north-polarity"><b>N+</b><span>NORTH<small>REPELS · SLOWER</small></span></span>
+              <span class="polarity-key south-polarity"><b>S-</b><span>SOUTH<small>ATTRACTS · FASTER</small></span></span>
+            </div>
+            <div class="polarity-mode-options" role="group" aria-label="Choose polarity to apply">
+              <button type="button" class="polarity-mode-button north-polarity" data-polarity-mode="north" aria-label="Choose North plus polarity" aria-pressed="true"><b>N+</b><span>NORTH</span></button>
+              <button type="button" class="polarity-mode-button south-polarity" data-polarity-mode="south" aria-label="Choose South minus polarity" aria-pressed="false"><b>S-</b><span>SOUTH</span></button>
+            </div>
+            <div class="polarity-control">
+              <span class="selected-polarity" id="selected-polarity" aria-live="polite">NO RAIL SELECTED</span>
+              <button type="button" class="polarity-switch-button" id="switch-polarity-button" aria-pressed="false" aria-label="Enable magnetic pole switching mode">POLE SWITCH: OFF</button>
+            </div>
+            <p class="polarity-help">Choose a pole, turn Pole Switch on, then tap a magnetic rail to apply it. Empty cells cannot be polarized.</p>
+          </div>
+
+          <div class="refractor-control-card" aria-label="Railway refraction controls">
+            <div class="section-title"><span class="number-badge">↗</span> REFRACTOR BEAM</div>
+            <p class="refractor-explanation">Choose where cargo exits a refractor rail. Match its arrow to a connected track.</p>
+            <div class="refractor-directions" role="group" aria-label="Choose refractor direction">
+              <button type="button" class="refractor-direction-button" data-refractor-direction="N" aria-label="Set refractor direction up" aria-pressed="false"><span aria-hidden="true">↑</span><small>UP</small></button>
+              <button type="button" class="refractor-direction-button" data-refractor-direction="E" aria-label="Set refractor direction right" aria-pressed="true"><span aria-hidden="true">→</span><small>RIGHT</small></button>
+              <button type="button" class="refractor-direction-button" data-refractor-direction="S" aria-label="Set refractor direction down" aria-pressed="false"><span aria-hidden="true">↓</span><small>DOWN</small></button>
+              <button type="button" class="refractor-direction-button" data-refractor-direction="W" aria-label="Set refractor direction left" aria-pressed="false"><span aria-hidden="true">←</span><small>LEFT</small></button>
+            </div>
+            <div class="refractor-control-row">
+              <span class="selected-refractor-direction" id="selected-refractor-direction">DIRECTION · RIGHT</span>
+              <button type="button" class="refractor-mode-button" id="refractor-mode-button" aria-pressed="false" aria-label="Enable refractor placement mode">REFRACTOR: OFF</button>
+            </div>
+            <p class="refractor-help">Choose a direction, turn Refractor on, then tap a rail. Tap it again to remove the arrow.</p>
+          </div>
+
           <div class="status-card" aria-live="polite">
             <div class="status-icon" id="status-icon">◎</div>
             <div>
@@ -321,10 +477,101 @@
 
           <div class="cargo-note">
             <span class="cargo-art" aria-hidden="true">▰</span>
-            <span><b>Magnetic cargo pod</b><small>Prism core · fragile</small></span>
+            <span><b>Magnetic cargo pod</b><small>North (+) · South rails attract faster</small></span>
             <span class="cargo-spark" aria-hidden="true">✦</span>
           </div>
+          <div class="volume-control game-volume-control">
+            <label for="game-volume-slider">AUDIO VOLUME</label>
+            <input class="volume-slider" id="game-volume-slider" type="range" min="0" max="100" step="1" value="35" aria-label="Music and sound effect volume" />
+            <output class="volume-value" for="game-volume-slider">35%</output>
+          </div>
         </aside>
+      </section>
+
+      <section class="level-completion" id="level-completion" hidden role="dialog" aria-modal="true" aria-labelledby="completion-title">
+        <div class="completion-card">
+          <div class="completion-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+          <div class="completion-kicker">LEVEL <span id="completed-level-number">01</span> COMPLETED</div>
+          <div class="completion-emblem" aria-hidden="true">✓</div>
+          <h2 id="completion-title">Prism delivered!</h2>
+          <p class="completion-description">The cargo reached Nova Station. Your railway is shining bright.</p>
+          <div class="score-completion-card">
+            <div class="score-completion-main">
+              <div>
+                <span class="score-completion-label">LEVEL SCORE</span>
+                <div class="score-completion-total"><strong id="final-score">0</strong><small>PTS</small></div>
+              </div>
+              <div class="score-rating" id="star-rating" role="img" aria-label="1 out of 3 stars">
+                <span class="rating-star">★</span><span class="rating-star">★</span><span class="rating-star">★</span>
+              </div>
+            </div>
+            <p class="score-rating-caption" id="star-rating-caption">1 STAR · DELIVERY COMPLETE</p>
+            <div class="score-breakdown" aria-label="Score breakdown">
+              <span><small>DELIVERY</small><b id="score-base-points">+500</b></span>
+              <span><small>MOVE BONUS</small><b id="score-move-bonus">+400</b></span>
+              <span><small>TIME</small><b id="score-time-bonus">+300</b></span>
+              <span><small>EXTRA EDITS</small><b id="score-move-penalty">−0</b></span>
+              <span><small>FAILED RUNS</small><b id="score-failure-penalty">−0</b></span>
+            </div>
+          </div>
+          <div class="performance-label">RUN SUMMARY</div>
+          <div class="performance-summary" id="performance-summary" aria-label="Performance summary">
+            <div><strong id="performance-edits">0</strong><span>TRACK EDITS</span></div>
+            <div><strong id="performance-dispatches">0</strong><span>DISPATCHES</span></div>
+            <div><strong id="performance-steps">0</strong><span>CARGO STEPS</span></div>
+          </div>
+          <p class="progress-save-status" id="progress-save-status" aria-live="polite"></p>
+          <p class="score-save-status" id="score-save-status" aria-live="polite"></p>
+          <div class="completion-actions">
+            <button type="button" class="dispatch-button next-level-button" id="next-level-button">
+              <span class="dispatch-symbol" aria-hidden="true">▶</span>
+              <span>NEXT LEVEL</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="reset-button replay-level-button" id="replay-level-button">REPLAY LEVEL <span aria-hidden="true">↺</span></button>
+          </div>
+          <button type="button" class="completion-menu-button" id="completion-menu-button">RETURN TO MAIN MENU</button>
+        </div>
+      </section>
+
+      <section class="game-overlay" id="pause-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="game-overlay-card">
+          <div class="overlay-kicker"><span class="online-dot"></span> COUNTDOWN PAUSED</div>
+          <div class="overlay-emblem" aria-hidden="true">Ⅱ</div>
+          <h2 id="pause-title">Take a breath.</h2>
+          <p>Your route and remaining time are safely paused.</p>
+          <div class="overlay-actions">
+            <button type="button" class="dispatch-button" id="resume-game-button"><span class="dispatch-symbol" aria-hidden="true">▶</span><span>RESUME ROUTE</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="reset-button" id="restart-paused-level-button">RESTART LEVEL <span aria-hidden="true">↺</span></button>
+          </div>
+          <button type="button" class="completion-menu-button" id="pause-menu-button">RETURN TO MAIN MENU</button>
+        </div>
+      </section>
+
+      <section class="game-overlay restart-confirmation-overlay" id="restart-confirmation-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="restart-confirmation-title">
+        <div class="game-overlay-card">
+          <div class="overlay-kicker restart-confirmation-kicker"><span class="time-up-dot"></span> RESTART THIS ROUTE</div>
+          <div class="overlay-emblem restart-confirmation-emblem" aria-hidden="true">↺</div>
+          <h2 id="restart-confirmation-title">Start this level over?</h2>
+          <p>Your placed rails, score and remaining time will reset to this level’s starting state.</p>
+          <div class="overlay-actions">
+            <button type="button" class="dispatch-button" id="confirm-restart-button"><span class="dispatch-symbol" aria-hidden="true">↻</span><span>RESTART LEVEL</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="reset-button" id="cancel-restart-button">KEEP PLAYING</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-overlay time-up-overlay" id="time-up-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="time-up-title">
+        <div class="game-overlay-card">
+          <div class="overlay-kicker time-up-kicker"><span class="time-up-dot"></span> ROUTE TIMER EXPIRED</div>
+          <div class="overlay-emblem time-up-emblem" aria-hidden="true">!</div>
+          <h2 id="time-up-title">Time's up!</h2>
+          <p>The cargo didn't reach Nova before the countdown ended. Reset the tracks and give this route another try.</p>
+          <div class="overlay-actions">
+            <button type="button" class="dispatch-button" id="retry-time-up-button"><span class="dispatch-symbol" aria-hidden="true">↻</span><span>RETRY LEVEL</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <button type="button" class="completion-menu-button" id="time-up-menu-button">RETURN TO MAIN MENU</button>
+        </div>
       </section>
 
       <footer class="page-footer">
