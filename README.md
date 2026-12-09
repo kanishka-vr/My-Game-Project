@@ -72,3 +72,6 @@ This game works on modern web browsers like Chrome, Firefox and Edge.
 ## Credits
 
 Developed as a personal game development project.
+## How to Play
+
+Follow the on-screen instructions to play the game.
