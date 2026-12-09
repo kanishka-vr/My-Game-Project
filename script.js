@@ -2162,4 +2162,6 @@ function validateRailwayRoute() {
 // Improve game accessibility
 document.documentElement.setAttribute("lang", "en");
 // Set default game theme
-document.documentElement.dataset.theme = "dark";
+document.document
+// Game version
+document.documentElement.dataset.version = "1.0";
