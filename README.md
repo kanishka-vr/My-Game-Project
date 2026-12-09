@@ -69,3 +69,6 @@ Then open `http://localhost:8000` in your browser. If the Python launcher is una
 ## Browser Support
 
 This game works on modern web browsers like Chrome, Firefox and Edge.
+## Credits
+
+Developed as a personal game development project.
