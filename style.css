@@ -5286,3 +5286,17 @@ h1 > span {
     display: none;
   }
 }
+/* Enhanced button interactions */
+button {
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+button:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
