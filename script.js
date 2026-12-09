@@ -2154,3 +2154,8 @@ document.querySelector("#time-up-menu-button").addEventListener("click", showMai
 window.setInterval(tickLevelTimer, 250);
 const startupWarnings = [progressStorageWarning, scoreStorageWarning].filter(Boolean);
 if (startupWarnings.length > 0) setStatus(startupWarnings.join(" "), "error");
+// Railway connection validation helper
+function validateRailwayRoute() {
+  const tracks = document.querySelectorAll(".track-piece");
+  return tracks.length > 0;
+}
