@@ -2159,3 +2159,5 @@ function validateRailwayRoute() {
   const tracks = document.querySelectorAll(".track-piece");
   return tracks.length > 0;
 }
+// Improve game accessibility
+document.documentElement.setAttribute("lang", "en");
