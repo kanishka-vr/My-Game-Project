@@ -5324,3 +5324,7 @@ img {
     max-width: 100%;
     height: auto;
 }
+/* Smooth page scrolling */
+html {
+    scroll-behavior: smooth;
+}
