@@ -5314,3 +5314,13 @@ button:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+/* Improve text selection */
+::selection {
+    background: #38bdf8;
+    color: #000;
+}
+/* Make images responsive */
+img {
+    max-width: 100%;
+    height: auto;
+}
