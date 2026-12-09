@@ -2161,3 +2161,5 @@ function validateRailwayRoute() {
 }
 // Improve game accessibility
 document.documentElement.setAttribute("lang", "en");
+// Set default game theme
+document.documentElement.dataset.theme = "dark";
