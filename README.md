@@ -65,3 +65,7 @@ py -m http.server 8000
 ```
 
 Then open `http://localhost:8000` in your browser. If the Python launcher is unavailable, opening `index.html` directly also works.
+
+## Browser Support
+
+This game works on modern web browsers like Chrome, Firefox and Edge.
